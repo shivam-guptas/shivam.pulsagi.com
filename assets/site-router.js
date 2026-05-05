@@ -27,7 +27,7 @@
   }
 
   function shouldMarkResources(pathname) {
-    return pathname === '/resources.html' || pathname === '/AI-blog' || pathname.indexOf('/AI-blog/') === 0 || pathname === '/salesforce-blog' || pathname.indexOf('/salesforce-blog/') === 0 || pathname === '/codex-claude-salesforce-guide' || pathname.indexOf('/codex-claude-salesforce-guide/') === 0 || pathname === '/agentforce-blog' || pathname.indexOf('/agentforce-blog/') === 0;
+    return pathname === '/resources.html' || pathname === '/salesforce-blog' || pathname.indexOf('/salesforce-blog/') === 0;
   }
 
   function setActiveNavigation(urlLike) {
