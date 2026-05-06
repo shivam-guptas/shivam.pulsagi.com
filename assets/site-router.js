@@ -144,6 +144,31 @@
     currentNode.setAttribute(attributeName, resolver ? resolver(nextValue) : nextValue);
   }
 
+  function getRedirectUrl(targetDoc, targetUrl) {
+    var refreshMeta = targetDoc.head.querySelector('meta[http-equiv]');
+    if (!refreshMeta) {
+      return null;
+    }
+
+    var httpEquiv = (refreshMeta.getAttribute('http-equiv') || '').toLowerCase();
+    if (httpEquiv !== 'refresh') {
+      return null;
+    }
+
+    var content = refreshMeta.getAttribute('content') || '';
+    var match = content.match(/url\s*=\s*(.+)$/i);
+    if (!match || !match[1]) {
+      return null;
+    }
+
+    var rawUrl = match[1].trim().replace(/^['"]|['"]$/g, '');
+    if (!rawUrl) {
+      return null;
+    }
+
+    return new URL(rawUrl, targetUrl.href);
+  }
+
   function syncHead(targetDoc, targetUrl) {
     document.documentElement.lang = targetDoc.documentElement.lang || 'en';
     document.title = targetDoc.title;
@@ -195,6 +220,12 @@
   }
 
   function applyPage(targetDoc, targetUrl, historyMode) {
+    var redirectUrl = getRedirectUrl(targetDoc, targetUrl);
+    if (redirectUrl) {
+      window.location.replace(redirectUrl.href);
+      return;
+    }
+
     syncHead(targetDoc, targetUrl);
 
     var nextMain = targetDoc.querySelector('main');
